@@ -2,7 +2,7 @@
   "format": "echo-forge-source-catalog",
   "schemaVersion": 1,
   "sourceGameVersion": "2.9.0",
-  "exportedAt": "2027-01-01T15:30:50.600Z",
+  "exportedAt": "2027-01-01T16:36:22.199Z",
   "categories": [
     {
       "id": "classes",
@@ -15061,7 +15061,10 @@
         "value": 1,
         "value2": 0.02,
         "kind": "item:weapon:0:epic",
-        "seed": 57837
+        "seed": 57837,
+        "attack": {
+          "secondHit": 0
+        }
       },
       {
         "id": "weapon-axe",
@@ -15072,7 +15075,10 @@
         "value": 1.18,
         "value2": 0,
         "kind": "item:weapon:1:epic",
-        "seed": 16608
+        "seed": 16608,
+        "attack": {
+          "secondHit": 0
+        }
       },
       {
         "id": "weapon-staff",
@@ -15083,7 +15089,10 @@
         "value": 1,
         "value2": 0.01,
         "kind": "item:weapon:2:epic",
-        "seed": 84478
+        "seed": 84478,
+        "attack": {
+          "secondHit": 0
+        }
       },
       {
         "id": "weapon-bow",
@@ -15094,7 +15103,10 @@
         "value": 1.08,
         "value2": 0.04,
         "kind": "item:weapon:3:epic",
-        "seed": 52688
+        "seed": 52688,
+        "attack": {
+          "secondHit": 0
+        }
       },
       {
         "id": "weapon-dagger",
@@ -15105,7 +15117,10 @@
         "value": 0.95,
         "value2": 0.06,
         "kind": "item:weapon:4:epic",
-        "seed": 28698
+        "seed": 28698,
+        "attack": {
+          "secondHit": 0.35
+        }
       },
       {
         "id": "weapon-hammer",
@@ -15116,7 +15131,10 @@
         "value": 1.12,
         "value2": 0,
         "kind": "item:weapon:5:epic",
-        "seed": 47782
+        "seed": 47782,
+        "attack": {
+          "secondHit": 0
+        }
       }
     ],
     "weaponProgression": [
