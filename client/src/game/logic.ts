@@ -2278,7 +2278,15 @@ export function derived(s: GameState): Derived {
   const wLevel = weaponLevel(weaponItem);
   const wEvo = weaponEvolution(weaponItem).stage;
   const mastery = weaponItem ? masteryLevel(s, weaponItem.baseIdx) : 0;
-  const attackDef = weaponItem ? WEAPON_ATTACKS[weaponItem.baseIdx % 6] : undefined;
+  const baseAttackDef = weaponItem ? WEAPON_ATTACKS[weaponItem.baseIdx % 6] : undefined;
+  const attackCatalog = baseAttackDef ? cats.weapons?.find((entry) => entry.id === "weapon-" + baseAttackDef.id) : undefined;
+  const attackDef = baseAttackDef ? {
+    ...baseAttackDef,
+    eliteMult: attackCatalog?.value ?? baseAttackDef.eliteMult,
+    critBonus: attackCatalog?.value2 ?? baseAttackDef.critBonus,
+    secondHit: attackCatalog?.attack?.secondHit ?? baseAttackDef.secondHit,
+    comboCharge: attackCatalog?.attack?.comboCharge ?? baseAttackDef.comboCharge,
+  } : undefined;
   const gemTier = s.equipped.gem?.gemTier ?? 1;
   const socketMult = 1 + (equippedSockets(s) - 1) * 0.5;
   const progressionMult = (1 + Math.max(0, wLevel - 1) * 0.02 + wEvo * 0.08 + mastery * 0.015) *
@@ -2372,10 +2380,10 @@ export function derived(s: GameState): Derived {
   const supportEchoes = s.echoes.filter((e) => e.active && !busyEchoes.has(e.id) &&
     CLASS_DEFS.find((c) => c.id === e.classId)?.role === "support").length;
   const weaponComboCharge = attackDef?.id === "staff"
-    ? catValue(cats, "balance", "staffComboCharge", attackDef.comboCharge)
+    ? (attackCatalog?.attack?.comboCharge ?? catValue(cats, "balance", "staffComboCharge", attackDef.comboCharge))
     : attackDef?.id === "hammer"
-      ? catValue(cats, "balance", "hammerComboCharge", attackDef.comboCharge)
-      : 0;
+      ? (attackCatalog?.attack?.comboCharge ?? catValue(cats, "balance", "hammerComboCharge", attackDef.comboCharge))
+      : (attackCatalog?.attack?.comboCharge ?? 0);
   const classComboCharge = cls.id === "bard" ? 0.25 : cls.id === "sunseer" ? 0.20 : 0;
   const comboChargeCap = Math.min(100, Math.max(0.1,
     catValue(cats, "balance", "comboChargeCap", 4)));

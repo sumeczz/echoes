@@ -42,7 +42,7 @@ const PAGE = 16;
  * wiki/web, ale v editoru by jen mátly. */
 export const EDITOR_CATEGORIES = [
   "classes", "abilities", "talents", "comboLevels", "levelUpgrades",
-  "clickTree", "zones", "enemies", "bosses", "affixes", "rarities",
+  "clickTree", "zones", "enemies", "weapons", "bosses", "affixes", "rarities",
   "loot", "constellation", "achievements", "fx",
   "balance", "towerBosses", "towerAffixes", "echoChallenges",
   "unlocks", "events", "factions", "factionOffers", "pets", "eggs",
@@ -70,6 +70,7 @@ const FIELDS: Record<string, FieldSpec> = {
   clickTree: { value: ["Efekt za úroveň", "Effect per level"], value2: ["Cena 1. úrovně (jiskry)", "Level 1 cost (sparks)"] },
   zones: { value: ["Násobič životů nepřátel", "Enemy HP multiplier"] },
   enemies: { value: ["Násobič životů", "HP multiplier"], value2: ["Interval útoku (s)", "Attack interval (s)"] },
+  weapons: { value: ["Násobič proti elitám/bossům", "Elite/boss damage multiplier"], value2: ["Bonus kritické šance", "Critical chance bonus"] },
   bosses: { value: ["Násobič životů bosse", "Boss HP multiplier"], value2: ["Interval útoku (s)", "Attack interval (s)"] },
   affixes: { value: ["Základní hodnota affixu", "Affix base value"] },
   rarities: { value: ["Násobič síly lootu", "Loot power multiplier"], value2: ["Počet affixů", "Affix count"] },
@@ -135,7 +136,8 @@ const EFFECT_HINTS: Record<string, [string, string]> = {
   levelUpgrades: ["Bonus trvalého vylepšení za bod z level-upu.", "Permanent upgrade bonus per level-up point."],
   clickTree: ["Efekt a cena uzlu stromu klikání.", "Click Tree node effect and cost."],
   zones: ["Násobič životů nepřátel zóny.", "Zone enemy HP multiplier."],
-  enemies: ["Životy, poškození a interval archetypu v dané zóně.", "Archetype HP, damage and interval in that zone."],
+  enemies: ["Životy, poškození, interval a individuální šance na loot tohoto nepřítele.", "HP, damage, interval and this enemy’s individual loot chance."],
+  weapons: ["Bojové parametry základního útoku zbraně.", "Base weapon attack combat parameters."],
   bosses: ["Životy a interval bosse zóny.", "Zone boss HP and interval."],
   affixes: ["Základní hodnota affixu na novém lootu.", "Affix base value on new loot."],
   rarities: ["Síla a počet affixů nového lootu dané vzácnosti.", "Power and affix count of new loot of this rarity."],
@@ -453,6 +455,34 @@ function EditorItemForm({ state, update, lang, cat, item, footer }: {
           </select>
         </label>
       )}
+
+      {cat === "enemies" && (
+        <div className="rounded-xl bg-[#0D1420] p-2">
+          <p className="pb-1.5 text-[11px] font-black text-[#8FF0DC]">Individuální drop tohoto nepřítele · prázdné = použít globální šanci zóny</p>
+          <label className="field-label">Šance na předmět (0–1; 0,12 = 12 %)
+            <input aria-label="Individuální šance na drop předmětu" type="number" min="0" max="1" step="0.01"
+              value={item.dropChance ?? ""} placeholder="Globální šance"
+              onChange={(e) => {
+                const raw = e.target.value;
+                const next = raw.trim() === "" ? undefined : Math.max(0, Math.min(1, Number(raw)));
+                patch({ dropChance: next });
+              }} />
+          </label>
+        </div>
+      )}
+
+      {cat === "weapons" && (() => {
+        const attack = { secondHit: item.attack?.secondHit ?? 0, comboCharge: item.attack?.comboCharge ?? (item.id === "weapon-staff" ? 0.10 : item.id === "weapon-hammer" ? 0.20 : 0) };
+        return <div className="rounded-xl bg-[#0D1420] p-2">
+          <p className="pb-1.5 text-[11px] font-black text-[#8FF0DC]">Combat Attack Designer · hodnoty se používají při skutečném útoku</p>
+          <div className="grid grid-cols-2 gap-1.5">
+            {numField(["Druhý zásah (podíl poškození)", "Second hit (damage fraction)"], attack.secondHit,
+              (n) => patch({ attack: { ...attack, secondHit: Math.max(0, Math.min(3, n)) } }))}
+            {numField(["Bonus nabíjení comba", "Combo charge bonus"], attack.comboCharge,
+              (n) => patch({ attack: { ...attack, comboCharge: Math.max(0, Math.min(3, n)) } }))}
+          </div>
+        </div>;
+      })()}
 
       {cat === "spawnRules" && item.spawn && (() => {
         const spawn = item.spawn;

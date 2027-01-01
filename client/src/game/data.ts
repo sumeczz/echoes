@@ -66,6 +66,10 @@ export interface CatalogItem {
   ability?: AbilityParams;
   /** parametry spawnování zóny (1.3.0; jen kategorie spawnRules) */
   spawn?: SpawnParams;
+  /** Per-enemy loot override; undefined = use zone/global loot chance. */
+  dropChance?: number;
+  /** Runtime weapon attack tuning. */
+  attack?: { secondHit?: number; comboCharge?: number };
 }
 
 export type Catalogs = Record<string, CatalogItem[]>;
@@ -818,11 +822,13 @@ export function defaultCatalogs(): Catalogs {
     }));
 
 
-  cats.weapons = WEAPON_ATTACKS.map((w, i) =>
-    ci("weapon-" + w.id, w.cs + " – " + w.kindCs, w.en + " – " + w.kindEn,
+  cats.weapons = WEAPON_ATTACKS.map((w, i) => ({
+    ...ci("weapon-" + w.id, w.cs + " – " + w.kindCs, w.en + " – " + w.kindEn,
       w.eliteMult, w.critBonus, "item:weapon:" + i + ":epic",
       w.descCs + " Vlastní FX efekt: fx-weapon-" + w.id + ", kritický: fx-weapon-" + w.id + "-crit.",
-      w.descEn + " Own FX effect: fx-weapon-" + w.id + ", crit: fx-weapon-" + w.id + "-crit."));
+      w.descEn + " Own FX effect: fx-weapon-" + w.id + ", crit: fx-weapon-" + w.id + "-crit."),
+    attack: { secondHit: w.secondHit },
+  }));
   cats.weaponProgression = [
     ...WEAPON_EVOLUTIONS.map((e) =>
       ci("evolution-" + e.stage, "Evoluce: " + e.cs, "Evolution: " + e.en, e.level, e.stage,

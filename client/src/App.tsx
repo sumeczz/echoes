@@ -1076,8 +1076,11 @@ export function App({ backend }: { backend: SaveBackend }) {
       if (enemy.isElite && healed > 0) addFloater(20, 34, "+" + fmt(healed), "#62D6A4", 14);
     }
 
-    // loot
-    const lootChance = kr.lootChance;
+    // Loot chance: per-enemy override wins; undefined keeps the existing zone/global balance.
+    const enemyCatalogId = enemy.editorId?.startsWith("enemies:") ? enemy.editorId.slice("enemies:".length) : "";
+    const enemyCatalogDef = enemyCatalogId ? c.enemies?.find((entry) => entry.id === enemyCatalogId) : undefined;
+    const lootChance = typeof enemyCatalogDef?.dropChance === "number"
+      ? Math.max(0, Math.min(1, enemyCatalogDef.dropChance)) : kr.lootChance;
     if (Math.random() < lootChance) {
       const factionRankHere = (() => {
         const f = FACTION_BY_ZONE.get(st.zone);
@@ -1719,7 +1722,15 @@ export function App({ backend }: { backend: SaveBackend }) {
         timers.hero -= 1;
         const crit = Math.random() < dd.crit;
         const weapon = st.equipped.weapon;
-        const atkDef = weapon ? WEAPON_ATTACKS[weapon.baseIdx % 6] : undefined;
+        const baseAtkDef = weapon ? WEAPON_ATTACKS[weapon.baseIdx % 6] : undefined;
+        const atkCatalog = baseAtkDef ? catalogsOf(st).weapons?.find((entry) => entry.id === "weapon-" + baseAtkDef.id) : undefined;
+        const atkDef = baseAtkDef ? {
+          ...baseAtkDef,
+          eliteMult: atkCatalog?.value ?? baseAtkDef.eliteMult,
+          critBonus: atkCatalog?.value2 ?? baseAtkDef.critBonus,
+          secondHit: atkCatalog?.attack?.secondHit ?? baseAtkDef.secondHit,
+          comboCharge: atkCatalog?.attack?.comboCharge ?? baseAtkDef.comboCharge,
+        } : undefined;
         const fxId = weapon?.legendaryId ? "fx-" + weapon.legendaryId
           : weapon ? ((crit ? WEAPON_CRIT_FX_IDS : WEAPON_FX_IDS)[weapon.baseIdx % 6] ?? "fx-attack-" + st.classId)
           : "fx-attack-" + st.classId;
@@ -1744,6 +1755,9 @@ export function App({ backend }: { backend: SaveBackend }) {
           animRef.current.heroAt = Date.now();
           impactFeedback(st, timeline.shake, timeline.hitstop, crit);
           damageEnemy(st, hitDmg, { crit, hero: true });
+          if (enemyRef.current?.id === targetId && atkDef?.secondHit && atkDef.secondHit > 0) {
+            damageEnemy(st, hitDmg * Math.max(0, Math.min(3, atkDef.secondHit)), { crit, hero: true });
+          }
           const impactSfx = weapon?.legendaryId
             ? "sfx-" + weapon.legendaryId
             : weapon ? (WEAPON_SFX_IDS[weapon.baseIdx % 6] ?? "sfx-weapon-sword") : "sfx-weapon-sword";
