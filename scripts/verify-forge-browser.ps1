@@ -24,7 +24,7 @@ try {
     if ($errorMatch.Success) { throw ("Browser E2E failed: " + $errorMatch.Groups[1].Value) }
     throw "Browser E2E did not report PASS. Browser log: $log"
   }
-  Write-Output "PASS: 58-category editor, data/support Inspector, runtime usage manifest, Runtime Adapter UI, Golem relation navigation, asset rule, Inspector save, Undo/Redo, Validation Center."
+  Write-Output "PASS: 58-category editor, Enemy Loot Designer save/undo, Combat Attack Designer save/undo, runtime usage, Runtime Adapter UI, relations, asset rules, Inspector and Validation Center."
 } finally {
   Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction SilentlyContinue
 }
