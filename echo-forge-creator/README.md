@@ -81,3 +81,11 @@ The asset check verifies renderer kind and rule mapping, not pixel-level visual 
 - The runtime adapter overlays only existing IDs and preserves canonical category membership and order. It does not create or delete runtime records.
 - Existing player saves with non-null GameState.catalogs retain their saved catalog overrides; the new Forge baseline is used for fresh games and saves without catalog overrides. No player save is migrated or overwritten by this adapter.
 - After applying, run bun run verify:forge, bun run verify:forge:browser, bun run typecheck, and bun run build before publication. Typecheck/build are still pending because dependencies are not installed in this workspace.
+
+## Gameplay Editors — Enemy Loot + Combat Attacks
+- **Enemy Loot Designer** is available for every record in the `enemies` catalog. Set `dropChance` from 0 to 1 (for example `0.27` = 27%). An empty field removes the per-enemy override and falls back to the existing global/zone-derived loot chance.
+- The enemy override is consumed by the actual kill reward path in `client/src/App.tsx`. It changes the chance to generate the normal item drop; it does not yet define a fixed item-specific loot table or weighted list of named item IDs.
+- **Combat Attack Designer** is available in the new `weapons` category for all six base weapon attacks. `value` controls elite/boss damage multiplier, `value2` controls weapon critical chance bonus, and `attack.secondHit` controls the real additional damage hit. `attack.comboCharge` controls the staff/hammer combo charge bonus and is read by `derived()`.
+- Weapon FX/SFX continue to use the existing FX and audio registries; change their referenced FX/SFX catalog entries in the relevant editors.
+- Both editors write to the same canonical catalog records used by the game. In-game Editor Sheet changes update the current game state; ECHO FORGE changes are exported and then applied through the validated Runtime Adapter workflow.
+- Browser E2E now edits and saves a per-enemy drop override and a weapon second-hit parameter, then verifies Undo restores each previous value.
