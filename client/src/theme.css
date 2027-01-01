@@ -1,0 +1,871 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+/* ============================================================
+   NOCTURNE RELICS — Design System v2.0
+   Tokeny a pravidla přesně podle dokumentu
+   ozveny_design_system_v2_nocturne_relics.md (kap. 2, 3, 4, 5, 9, 11).
+   Inkoustově modro-uhlíkové povrchy, ember/echo/arcane akcenty,
+   fialová jen pro magii a meta-progresi, glow jen výjimečné stavy.
+   ============================================================ */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('./assets/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('./assets/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; font-display: swap; src: url('./assets/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; font-display: swap; src: url('./assets/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Sora'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/sora-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Sora'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/sora-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Sora'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/sora-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Sora'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/sora-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Sora'; font-style: normal; font-weight: 800; font-display: swap; src: url('./assets/fonts/sora-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Sora'; font-style: normal; font-weight: 800; font-display: swap; src: url('./assets/fonts/sora-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+}
+
+:root {
+  color-scheme: dark;
+  /* Surfaces (kap. 2.1 / 11) */
+  --bg-world: #080D14;
+  --bg-canvas: #0D1420;
+  --surface-base: #131E2B;
+  --surface-raised: #1A2939;
+  --surface-elevated: #223448;
+  --surface-hover: #293D52;
+  --surface-selected: #173A3A;
+  --surface-disabled: #111925;
+  --border-subtle: #26384A;
+  --border-strong: #3B536A;
+  --overlay: #050910D9;
+  /* Text (kap. 2.2) */
+  --text-primary: #F3F6F8;
+  --text-secondary: #B8C5D1;
+  --text-muted: #8496A8;
+  --text-disabled: #5D6C7A;
+  --text-inverse: #08131B;
+  /* Accents (kap. 2.3) */
+  --accent-ember: #F2B84B;
+  --accent-echo: #43DCC2;
+  --accent-arcane: #A98AF4;
+  --accent-sky: #75B9F2;
+  --accent-rose: #EF7B91;
+  /* States (kap. 2.3) */
+  --state-success: #62D6A4;
+  --state-warning: #F0B85A;
+  --state-danger: #F06B78;
+  --state-info: #7BBCEB;
+  /* Elements (kap. 2.5) */
+  --el-fire: #F08A45;
+  --el-ice: #83C8F4;
+  --el-poison: #8ACB69;
+  --el-shadow: #9B79D8;
+  --el-light: #F3CB68;
+  --el-arcane: #D58BEF;
+  --el-echo: #43DCC2;
+  /* Spacing (kap. 4.3) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  /* Radius (kap. 4.4) */
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  /* Motion (kap. 9.2) */
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-panel: 220ms;
+  /* SDK aliases */
+  --bg: var(--bg-canvas);
+  --surface: var(--surface-base);
+  --text: var(--text-primary);
+  --dim: var(--text-muted);
+  --border: var(--border-subtle);
+  --accent: var(--accent-echo);
+  --on-accent: var(--text-inverse);
+  --radius: var(--radius-md);
+  --space-surface: var(--surface-base);
+  --space-surface-alt: var(--surface-raised);
+  --space-muted: var(--text-muted);
+  --space-border: var(--border-subtle);
+  --space-accent: var(--accent-echo);
+}
+
+html, body {
+  background: var(--bg-world);
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text-primary);
+}
+
+input, textarea, select {
+  -webkit-user-select: text;
+  user-select: text;
+  font-family: inherit;
+}
+
+/* World backdrop (kap. 4.2): velmi tmavé pozadí s nízko-kontrastní
+   atmosférou; na PC shell vycentrovaný v čitelné šířce (kap. 4.1). */
+body {
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(67, 220, 194, 0.05), transparent 60%),
+    radial-gradient(100% 50% at 50% 115%, rgba(169, 138, 244, 0.05), transparent 60%),
+    var(--bg-world);
+}
+
+/* Typografie (kap. 3): Sora nadpisy, Inter UI, tabulární čísla. */
+.game-shell {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+.game-shell h1, .game-shell h2, .game-shell h3 {
+  font-family: "Sora", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+::selection { background: rgba(67, 220, 194, 0.35); }
+
+/* Focus: 2px focus ring (kap. 4.5 / 9) */
+button:focus-visible, textarea:focus-visible, input:focus-visible,
+select:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent-echo);
+  outline-offset: 2px;
+}
+
+/* Tlačítka (kap. 5.3): varianty primary/reward/secondary,
+   1px border, radius-md, jemný stín, cíl min. 44px. */
+.game-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 2px 0 rgba(5, 9, 16, 0.65);
+  transition: transform var(--motion-fast) ease-out, filter var(--motion-fast) ease-out,
+    background-color var(--motion-fast) ease-out, border-color var(--motion-fast) ease-out;
+}
+@media (hover: hover) {
+  .game-btn:not(:disabled):hover { background: var(--surface-hover); filter: brightness(1.05); }
+}
+.game-btn:not(:disabled):active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(5, 9, 16, 0.65); }
+.game-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.game-btn-primary {
+  background: var(--accent-echo);
+  color: var(--text-inverse);
+  border-color: #1F7A68;
+  box-shadow: 0 2px 0 #14584B;
+}
+@media (hover: hover) {
+  .game-btn-primary:not(:disabled):hover { background: #55E6CE; }
+}
+.game-btn-gold {
+  background: var(--accent-ember);
+  color: #241A02;
+  border-color: #B07F24;
+  box-shadow: 0 2px 0 #7A5514;
+}
+@media (hover: hover) {
+  .game-btn-gold:not(:disabled):hover { background: #F6C35E; }
+}
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.field-label input, .field-label select {
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  padding: 6px 10px;
+  font-size: 13px;
+  border: 1px solid var(--border-subtle);
+  width: 100%;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-30px) scale(1.1); opacity: 0; }
+}
+.floater {
+  position: absolute;
+  pointer-events: none;
+  font-weight: 900;
+  text-shadow: 0 2px 0 #080D14, 2px 0 0 #080D14, -2px 0 0 #080D14;
+  animation: float-up 0.9s ease-out forwards;
+  z-index: 30;
+  white-space: nowrap;
+}
+
+@keyframes idle-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.idle-bob { animation: idle-bob 1.6s ease-in-out infinite; }
+
+/* Pomalý těžký útok: nápřah (windup, žlutá zóna proužku), pak výpad. */
+.windup { transform: translateX(-7px) rotate(-2deg); transition: transform 0.3s ease-in; }
+.windup-left { transform: translateX(7px) rotate(2deg); transition: transform 0.3s ease-in; }
+@keyframes attack-lunge {
+  0% { transform: translateX(-7px); }
+  35% { transform: translateX(22px) scale(1.04); }
+  60% { transform: translateX(18px); }
+  100% { transform: translateX(0); }
+}
+@keyframes attack-lunge-left {
+  0% { transform: translateX(7px); }
+  35% { transform: translateX(-22px) scale(1.04); }
+  60% { transform: translateX(-18px); }
+  100% { transform: translateX(0); }
+}
+.attacking { animation: attack-lunge 0.5s ease-out; }
+.attacking-left { animation: attack-lunge-left 0.5s ease-out; }
+
+@keyframes hit-flash {
+  0% { filter: brightness(2.4) saturate(0.2); transform: translateX(3px); }
+  100% { filter: brightness(1); transform: translateX(0); }
+}
+.hit-flash { animation: hit-flash 0.3s ease-out; }
+
+@keyframes toast-in {
+  0% { transform: translateY(-8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.toast-in { animation: toast-in 0.2s ease-out; }
+
+@keyframes ult-glow {
+  0%, 100% { box-shadow: 0 0 6px #43DCC2; }
+  50% { box-shadow: 0 0 18px #43DCC2; }
+}
+.ult-ready { animation: ult-glow 1s ease-in-out infinite; }
+
+/* Interaktivní tutoriál: pulzující zvýraznění skutečného prvku hry */
+@keyframes tut-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(67,220,194, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(67,220,194, 0); }
+}
+.tut-highlight { animation: tut-pulse 1.1s ease-in-out infinite; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .idle-bob, .attacking, .attacking-left, .ult-ready, .tut-highlight { animation: none; }
+  .windup, .windup-left { transform: none; transition: none; }
+}
+
+/* s otevřeným panelem pozastav animace arény – panel drží FPS */
+.panel-open .idle-bob, .panel-open .attacking, .panel-open .attacking-left,
+.panel-open .ult-ready, .panel-open .hit-flash { animation: none !important; }
+.panel-open .windup, .panel-open .windup-left { transform: none !important; }
+
+/* 0.9.0 přístupnost: vyšší kontrast (nastavení) – světlejší tlumený
+   text, silnější obrysy tlačítek, čitelnější HUD. */
+.contrast-high { filter: contrast(1.12) saturate(1.08); }
+.contrast-high .game-btn { border-width: 3px; }
+
+/* Posuvníky hlasitosti: dost velký dotykový cíl pro palec. */
+input[type="range"] { min-height: 32px; cursor: pointer; }
+
+.field-label select {
+  min-height: 36px;
+  border-radius: 8px;
+  background: #0D1420;
+  color: #F3F6F8;
+  padding: 4px 6px;
+  font-size: 12px;
+  border: 1px solid #26384A;
+  width: 100%;
+}
+
+/* 1.0.2 Dopad a ozvěna: cast/spawn/death, telegraf, hitstop, otřes,
+   živá aréna, loot paprsek a let do HUD. Animují se jen transformace
+   a průhlednost; reduced motion vše zklidní. */
+@keyframes cast-pose {
+  0% { transform: translateX(0) scale(1); }
+  35% { transform: translateX(-6px) scale(1.04); filter: brightness(1.35); }
+  100% { transform: translateX(8px) scale(1.02); }
+}
+.cast-pose { animation: cast-pose 0.42s ease-out; }
+.cast-pose-left { animation: cast-pose 0.42s ease-out reverse; }
+
+@keyframes spawn-in {
+  0% { transform: translateY(14px) scale(0.72); opacity: 0; filter: brightness(2); }
+  65% { transform: translateY(-3px) scale(1.06); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.spawn-in { animation: spawn-in 0.48s cubic-bezier(.2,1.4,.4,1); }
+
+@keyframes death-ghost {
+  0% { transform: translateY(0) scale(1); opacity: 0.85; filter: brightness(2.2) saturate(0.2); }
+  100% { transform: translateY(18px) scale(0.82) rotate(4deg); opacity: 0; filter: brightness(0.7); }
+}
+.death-ghost { animation: death-ghost 0.55s ease-in forwards; }
+
+@keyframes telegraph-pulse {
+  0%, 100% { transform: translateX(-50%) scale(0.92); opacity: 0.55; }
+  50% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+}
+.telegraph-ring {
+  animation: telegraph-pulse 0.42s ease-in-out infinite;
+  background: radial-gradient(ellipse at center, rgba(240,107,120,0.42) 0 42%, rgba(240,107,120,0.12) 58%, transparent 72%);
+  border: 3px solid rgba(240,107,120,0.9);
+  box-shadow: 0 0 18px rgba(240,107,120,0.65), inset 0 0 18px rgba(240,107,120,0.45);
+}
+
+@keyframes boss-intro-in {
+  0% { transform: translateY(-14px) scale(0.94); opacity: 0; letter-spacing: 0.22em; }
+  18% { transform: translateY(0) scale(1); opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translateY(8px); opacity: 0; }
+}
+.boss-intro { animation: boss-intro-in 1.7s ease-out forwards; }
+
+@keyframes arena-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(calc(var(--shake, 4px) * -1), 1px); }
+  40% { transform: translate(var(--shake, 4px), -1px); }
+  60% { transform: translate(calc(var(--shake, 4px) * -0.6), 2px); }
+  80% { transform: translate(calc(var(--shake, 4px) * 0.6), -1px); }
+}
+.arena-shake { animation: arena-shake 0.24s linear; }
+.hitstop-freeze .idle-bob, .hitstop-freeze .attacking,
+.hitstop-freeze .attacking-left, .hitstop-freeze .cast-pose,
+.hitstop-freeze .cast-pose-left { animation-play-state: paused !important; }
+.hitstop-freeze { filter: saturate(1.18) contrast(1.06); }
+
+@keyframes low-hp-pulse {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.42; }
+}
+.low-hp-vignette {
+  animation: low-hp-pulse 0.9s ease-in-out infinite;
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(240,60,85,0.55) 100%);
+}
+.low-hp-bar { animation: low-hp-pulse 0.7s ease-in-out infinite; }
+
+@keyframes arena-mote {
+  0% { transform: translate3d(0, 10px, 0); opacity: 0; }
+  18% { opacity: var(--mote-opacity, 0.55); }
+  82% { opacity: var(--mote-opacity, 0.55); }
+  100% { transform: translate3d(var(--mote-x, 18px), -72px, 0); opacity: 0; }
+}
+.arena-mote { animation: arena-mote var(--mote-dur, 7s) linear infinite; }
+@keyframes arena-fog {
+  0% { transform: translateX(-18%); opacity: 0.08; }
+  50% { opacity: 0.2; }
+  100% { transform: translateX(18%); opacity: 0.08; }
+}
+.arena-fog { animation: arena-fog 13s ease-in-out infinite alternate; }
+@keyframes arena-grass {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+.arena-grass { transform-origin: bottom center; animation: arena-grass 2.8s ease-in-out infinite; }
+@keyframes arena-ray {
+  0%, 100% { opacity: 0.10; transform: rotate(-1deg); }
+  50% { opacity: 0.22; transform: rotate(1.5deg); }
+}
+.arena-ray { transform-origin: top center; animation: arena-ray 6s ease-in-out infinite; }
+
+@keyframes loot-beam-pulse {
+  0%, 100% { opacity: 0.55; transform: translateX(-50%) scaleX(0.82); }
+  50% { opacity: 1; transform: translateX(-50%) scaleX(1.12); }
+}
+.loot-beam {
+  animation: loot-beam-pulse 0.9s ease-in-out infinite;
+  background: linear-gradient(to top, var(--beam, #F2B84B), transparent);
+  clip-path: polygon(38% 100%, 62% 100%, 86% 0, 14% 0);
+  filter: blur(1px);
+}
+@keyframes loot-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.loot-bob { animation: loot-bob 0.9s ease-in-out infinite; }
+
+@keyframes fly-to-hud {
+  0% { left: var(--from-x); top: var(--from-y); transform: translate(-50%,-50%) scale(1); opacity: 1; }
+  72% { opacity: 1; }
+  100% { left: var(--to-x); top: var(--to-y); transform: translate(-50%,-50%) scale(0.42); opacity: 0.15; }
+}
+.fly-to-hud { animation: fly-to-hud var(--fly-dur, 0.75s) cubic-bezier(.25,.7,.3,1) forwards; }
+
+@keyframes cooldown-ready {
+  0% { box-shadow: 0 0 0 0 rgba(67,220,194,0.75); }
+  100% { box-shadow: 0 0 0 9px rgba(67,220,194,0); }
+}
+.cooldown-ready { animation: cooldown-ready 0.55s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-pose, .cast-pose-left, .spawn-in, .death-ghost, .boss-intro,
+  .arena-shake, .arena-mote, .arena-fog, .arena-grass, .arena-ray,
+  .loot-beam, .loot-bob, .telegraph-ring, .low-hp-vignette,
+  .low-hp-bar, .cooldown-ready { animation: none !important; }
+  .fly-to-hud { animation-duration: 0.01s; }
+}
+.reduced-motion .cast-pose, .reduced-motion .cast-pose-left,
+.reduced-motion .spawn-in, .reduced-motion .death-ghost,
+.reduced-motion .boss-intro, .reduced-motion .arena-shake,
+.reduced-motion .arena-mote, .reduced-motion .arena-fog,
+.reduced-motion .arena-grass, .reduced-motion .arena-ray,
+.reduced-motion .loot-beam, .reduced-motion .loot-bob,
+.reduced-motion .telegraph-ring, .reduced-motion .low-hp-vignette,
+.reduced-motion .low-hp-bar, .reduced-motion .cooldown-ready {
+  animation: none !important;
+}
+.reduced-motion .fly-to-hud { animation-duration: 0.01s; }
+
+/* 1.2.0 UI efekty: odezva tlačítek, přechody panelů/detailů,
+   zvýraznění výběru, pulzování připravených schopností, odemčení
+   uzlů stromu klikání a čipy aktivních efektů. Jen transform,
+   opacity a stín – bez posunu layoutu, cíl 60 fps. */
+.ui-btn {
+  transition: transform 90ms ease-out, filter 90ms ease-out,
+    border-color 120ms ease-out, box-shadow 120ms ease-out,
+    background-color 120ms ease-out;
+  will-change: transform;
+}
+@media (hover: hover) {
+  .ui-btn:hover { filter: brightness(1.14); transform: translateY(-1px); }
+  .game-btn:hover { filter: brightness(1.12); }
+}
+.ui-btn:active { transform: translateY(1px) scale(0.97); filter: brightness(1.22); }
+.ui-selected {
+  box-shadow: 0 0 10px rgba(67,220,194, 0.55), inset 0 0 0 1px rgba(67,220,194, 0.6);
+}
+.game-btn {
+  transition: transform 90ms ease-out, filter 90ms ease-out, box-shadow 90ms ease-out;
+}
+.game-btn:not(:disabled):active { filter: brightness(1.18); }
+
+@keyframes panel-in {
+  0% { transform: translateY(14px) scale(0.985); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.panel-in { animation: panel-in 180ms cubic-bezier(.2,.9,.3,1); }
+@keyframes detail-in {
+  0% { transform: translateY(10px) scale(0.97); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.detail-in { animation: detail-in 160ms cubic-bezier(.2,.9,.3,1); }
+
+@keyframes ability-ready-pulse {
+  0%, 100% { box-shadow: 0 0 3px rgba(67,220,194, 0.35); }
+  50% { box-shadow: 0 0 13px rgba(67,220,194, 0.85); }
+}
+.ability-ready { animation: ability-ready-pulse 1.15s ease-in-out infinite; }
+
+@keyframes node-pop {
+  0% { transform: scale(1.28); filter: brightness(1.7); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+.node-pop { display: inline-block; animation: node-pop 320ms cubic-bezier(.2,1.5,.4,1); }
+@keyframes node-affordable-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(242,184,75, 0.65); }
+  50% { box-shadow: 0 0 0 4px rgba(242,184,75, 0); }
+}
+.node-affordable { animation: node-affordable-pulse 1.2s ease-in-out infinite; }
+
+@keyframes status-chip-in {
+  0% { transform: translateY(-5px) scale(0.9); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.status-chip { animation: status-chip-in 180ms ease-out; }
+.nameplate { transition: background-color 150ms ease-out; }
+
+@keyframes combo-shine {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.35); }
+  100% { filter: brightness(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-in, .detail-in, .ability-ready, .node-pop,
+  .node-affordable, .status-chip { animation: none !important; }
+  .ui-btn, .game-btn { transition: none; }
+  .ui-btn:hover, .ui-btn:active { transform: none; }
+}
+.reduced-motion .panel-in, .reduced-motion .detail-in,
+.reduced-motion .ability-ready, .reduced-motion .node-pop,
+.reduced-motion .node-affordable, .reduced-motion .status-chip {
+  animation: none !important;
+}
+.reduced-motion .ui-btn, .reduced-motion .game-btn { transition: none; }
+.reduced-motion .ui-btn:hover, .reduced-motion .ui-btn:active { transform: none; }
+
+/* Scrollování herních panelů (1.2.0 oprava): obsah delší než panel
+   se posouvá dotykem i kolečkem. touch-action pan-y přebíjí globální
+   manipulation na kořenu hry, overscroll contain brání řetězení
+   na pozadí a -webkit-overflow-scrolling drží plynulost na iOS. */
+.panel-scroll {
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #3B536A transparent;
+}
+.panel-scroll::-webkit-scrollbar { width: 6px; }
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: #3B536A;
+  border-radius: 999px;
+}
+.panel-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* 1.4.0 Tlačítka, která mluví: malá ikonová akční tlačítka s min.
+   44px dotykovým cílem, čipy požadavků a status popisky. Stav se
+   nikdy nepozná jen barvou – odznak v rohu + ✓/✕ na čipu. */
+.game-btn { min-height: 44px; }
+.action-btn {
+  box-shadow: 0 3px 0 rgba(5,9,16, 0.85);
+  transition: transform 90ms ease-out, filter 90ms ease-out, box-shadow 90ms ease-out;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .action-btn:not(:disabled):hover { filter: brightness(1.16); transform: translateY(-1px); }
+}
+.action-btn:not(:disabled):active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 1px 0 rgba(5,9,16, 0.85);
+  filter: brightness(1.22);
+}
+.action-btn:disabled { cursor: not-allowed; }
+@keyframes action-tooltip-in {
+  0% { transform: translateY(4px) scale(0.97); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.action-tooltip { animation: action-tooltip-in 140ms cubic-bezier(.2,.9,.3,1); }
+@media (prefers-reduced-motion: reduce) {
+  .action-tooltip { animation: none; }
+  .action-btn { transition: none; }
+  .action-btn:hover, .action-btn:active { transform: none; }
+}
+.reduced-motion .action-tooltip { animation: none; }
+.reduced-motion .action-btn { transition: none; }
+
+/* 1.5.0 Jednotné responzivní zobrazení: stejná kompozice na mobilu
+   i PC. Kořen hry je kontejner; písmo a mezery se škálují podle
+   šířky kontejneru (cqw + clamp), prvky jsou procentuální a text se
+   vždy zalomí celý – nikdy se neořezává ani nepřetéká. Pevné minimum
+   zůstává jen pro dotykové cíle (44 px) a čitelnost písma. */
+.game-shell {
+  container-type: inline-size;
+  width: 100%;
+}
+.game-shell *, .game-shell *::before, .game-shell *::after {
+  min-width: 0;
+}
+.game-shell img, .game-shell svg, .game-shell canvas {
+  max-width: 100%;
+}
+.game-shell p, .game-shell li, .game-shell td, .game-shell th {
+  overflow-wrap: break-word;
+}
+/* Tlačítka se nikdy nemačkají pod šířku obsahu a text se neláme
+   po písmenech: zalomení jen na hranicích slov. */
+.game-shell button { white-space: normal; overflow-wrap: normal; word-break: normal; }
+.action-btn { flex-shrink: 0; }
+.action-btn > span { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.game-shell [class*="grid-cols-"] > * { min-width: 0; }
+.game-shell [class*="truncate"] {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+/* Písmo škálované šířkou kontejneru: na 320 px o něco menší,
+   na desktopu plná velikost; spodní mez drží čitelnost. */
+.game-shell [class*="text-[10px]"] { font-size: clamp(9px, 2.7cqw, 10px) !important; }
+.game-shell [class*="text-[11px]"] { font-size: clamp(9.5px, 3cqw, 11px) !important; }
+.game-shell [class*="text-[12px]"] { font-size: clamp(10.5px, 3.25cqw, 12px) !important; }
+.game-shell [class*="text-[13px]"] { font-size: clamp(11px, 3.5cqw, 13px) !important; }
+.game-shell [class*="text-[14px]"] { font-size: clamp(12px, 3.8cqw, 14px) !important; }
+.game-shell [class*="text-[15px]"] { font-size: clamp(12.5px, 4.1cqw, 15px) !important; }
+.game-shell [class*="text-[16px]"] { font-size: clamp(13px, 4.4cqw, 16px) !important; }
+.game-shell [class*="text-[18px]"] { font-size: clamp(14px, 4.9cqw, 18px) !important; }
+.game-shell [class*="text-[20px]"] { font-size: clamp(15px, 5.4cqw, 20px) !important; }
+/* Velké panely: vždy celé uvnitř obrazovky, obsah scrolluje.
+   Malé detaily (2.3.0) si šířku řídí samy (max-w-[380px] apod.) –
+   nesmí je roztáhnout přes celou obrazovku. */
+.game-shell .panel-in {
+  max-width: min(100%, calc(100cqw - 12px));
+  max-height: 100%;
+}
+.game-shell .detail-in { max-height: 100%; }
+/* Schopnosti: pět tlačítek procentuálně podle šířky, ikona čitelná. */
+.ability-btn {
+  width: clamp(48px, 15.5cqw, 64px) !important;
+  height: clamp(48px, 15.5cqw, 64px) !important;
+  aspect-ratio: 1;
+  flex: 0 1 auto;
+}
+@media (max-width: 360px) {
+  .game-shell header { padding-left: 4px; padding-right: 4px; }
+  .game-btn { padding: 6px 8px; }
+}
+
+/* ============================================================
+   NOCTURNE RELICS — komponentová vrstva (kap. 4.5, 5, 6.3, 7, 9)
+   Přepisuje dědictví starého neonového vzhledu: hierarchie místo
+   záře, 1px jemné bordery, max 3 úrovně radius na obrazovce.
+   ============================================================ */
+
+/* Bordery: standard 1px subtle; silné 2px rámečky pryč (kap. 4.5) */
+.game-shell .border-2 { border-width: 1px; }
+.game-shell .border-4 { border-width: 2px; }
+/* Radius tokeny (kap. 4.4): karty md, velké panely lg, modal xl */
+.game-shell .rounded-3xl { border-radius: var(--radius-lg); }
+.game-shell .rounded-2xl { border-radius: 14px; }
+.game-shell .rounded-xl { border-radius: var(--radius-md); }
+.game-shell .rounded-lg { border-radius: var(--radius-sm); }
+
+/* Selected: akcentní border + jemný podtón, žádný glow (kap. 5.2) */
+.ui-selected {
+  box-shadow: inset 0 0 0 1px var(--accent-echo);
+  background-color: var(--surface-selected) !important;
+}
+/* Ready schopnost: krátký jemný pulse (kap. 8.3), ne permanentní záře */
+@keyframes ability-ready-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 3px rgba(67, 220, 194, 0.55); }
+  50% { box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 5px rgba(67, 220, 194, 0.9); }
+}
+.ability-ready { animation: ability-ready-pulse 1.6s ease-in-out infinite; }
+/* Ultimátka ready: glow je výjimečný stav, povolen (kap. 4.5) */
+@keyframes ult-glow {
+  0%, 100% { box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 6px rgba(67, 220, 194, 0.55); }
+  50% { box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 16px rgba(67, 220, 194, 0.9); }
+}
+/* Tutoriál: zvýraznění prvku echo prstencem */
+@keyframes tut-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(67, 220, 194, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(67, 220, 194, 0); }
+}
+
+/* Panely/modály/tooltip: doby podle kap. 9.2 */
+.panel-in { animation-duration: var(--motion-panel); }
+.detail-in { animation-duration: 200ms; }
+.action-tooltip { animation-duration: 150ms; }
+.toast-in { animation-duration: 180ms; }
+
+/* Scrollbar v barvě border-strong */
+.panel-scroll { scrollbar-color: var(--border-strong) transparent; }
+.panel-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); }
+
+/* Akční tlačítka: jemný stín místo chunky 3D (kap. 5.3) */
+.action-btn { box-shadow: 0 2px 0 rgba(5, 9, 16, 0.65); }
+.action-btn:not(:disabled):active { box-shadow: 0 1px 0 rgba(5, 9, 16, 0.65); }
+
+/* Tvary ikon (kap. 6.3):
+   schopnosti = kruh s dvojitým prstencem */
+.ability-btn {
+  border-radius: 50% !important;
+  box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 3px var(--border-strong);
+}
+.ability-btn.ability-ready { box-shadow: none; }
+/* strom klikání = osmiúhelníkový uzel */
+.click-node {
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+/* předměty = hranatý tile s rohovými zářezy (malý radius + rarity tvar) */
+.item-tile { border-radius: 5px !important; }
+
+/* Vzácnost (2.7.0): rámeček vždy neutrální, vzácnost nese rohový
+   drahokam + tečky (RarityMark); záře jen legendární/ozvěnové. */
+.rarity-common, .rarity-rare, .rarity-epic,
+.rarity-legendary, .rarity-echo { border-style: solid; }
+
+/* Spodní navigace (kap. 7.2): aktivní = echo akcent + indikátor */
+.game-shell nav button[aria-pressed="true"] {
+  color: var(--accent-echo);
+  background-color: var(--surface-selected);
+  box-shadow: inset 0 3px 0 var(--accent-echo);
+}
+.game-shell nav button { min-height: 52px; min-width: 44px; }
+
+/* Resource rail (kap. 7.1): bez silných rámečků kolem čipů */
+.resource-rail { background: var(--bg-canvas); border-bottom: 1px solid var(--border-subtle); }
+
+/* Čipy požadavků (kap. 5.4): splněno ✓ / nesplněno ✕ + chybějící množství */
+.req-chip { border-radius: var(--radius-pill); font-variant-numeric: tabular-nums; }
+
+/* Nameplate: čitelný tmavý podklad, HP/CD bary (kap. 8.3) */
+.nameplate { background-color: rgba(8, 13, 20, 0.78); border-radius: var(--radius-xs); }
+
+/* Pixelart ostrý (kap. 6.1): nearest-neighbor, žádné rozmazání */
+.game-shell canvas, .game-shell img { image-rendering: pixelated; }
+
+/* Typografická škála (kap. 3.2): micro label min. 11px, body 13–14 */
+.game-shell [class*="text-[9px]"] { font-size: 10px !important; }
+.game-shell [class*="text-[10px]"] { font-size: clamp(10.5px, 3cqw, 11px) !important; }
+.game-shell [class*="text-[11px]"] { font-size: clamp(10.5px, 3.1cqw, 11.5px) !important; }
+
+/* Reduced motion: i nové pulzy (kap. 9.1) */
+@media (prefers-reduced-motion: reduce) {
+  .ability-ready, .ult-ready { animation: none !important; }
+}
+.reduced-motion .ability-ready, .reduced-motion .ult-ready { animation: none !important; }
+
+/* Karta třídy (kap. 8.2): hover/focus echo akcent */
+@media (hover: hover) {
+  .class-card:not(:disabled):hover { border-color: var(--accent-echo); background-color: var(--surface-raised); }
+}
+.class-card:not(:disabled):focus-visible { border-color: var(--accent-echo); }
+
+/* Dotykové cíle min. 44×44 px (kap. 5.3 / 9.1) i v HUD řadách */
+.resource-rail button, .zone-strip button { min-width: 44px; min-height: 44px; }
+
+/* ============================================================
+   NOCTURNE RELICS v2.1 — LANDSCAPE FIRST (kap. 4.1/4.2 dokumentu
+   ozveny_design_system_v2_1_landscape_first.md)
+   Primární orientace na šířku 16:9 (podpora 16:10, 3:2, 21:9):
+   shell využívá celou šířku viewportu, čtyři pásma Top HUD /
+   battle stage / combat controls / bottom navigation, prostor
+   navíc patří aréně, HUD skupiny a karty se nenatahují.
+   ============================================================ */
+.game-shell { max-width: none; }
+.arena-shader {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; mix-blend-mode: screen;
+}
+
+/* Panely v landscape využijí šířku: širší sheet, vícesloupcové
+   mřížky tam, kde to dává smysl, scroll uvnitř panelu. */
+@media (orientation: landscape) and (min-width: 700px) {
+  .game-shell .panel-in { max-width: min(1180px, 97vw); }
+  .game-shell .panel-scroll .grid-cols-2 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  .game-shell .panel-scroll .grid-cols-3 {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+  .game-shell nav { justify-content: center; gap: clamp(8px, 4vw, 72px); }
+  .game-shell nav button { min-width: 88px; }
+  .ability-btn {
+    width: clamp(52px, 9.5vh, 72px) !important;
+    height: clamp(52px, 9.5vh, 72px) !important;
+  }
+  /* HUD skupiny omezené šířkou, měny se neroztahují přes celou scénu */
+  .resource-rail, .zone-strip { padding-left: 16px; padding-right: 16px; }
+}
+/* Wide landscape 1600+: scéna širší, HUD skupiny drží u krajů */
+@media (orientation: landscape) and (min-width: 1600px) {
+  .resource-rail, .zone-strip { padding-left: 28px; padding-right: 28px; }
+  .game-shell .panel-in { max-width: min(1280px, 94vw); }
+}
+/* Compact landscape (844–959 × 360–430): kompaktní pásma, ale
+   HP/cooldown/combo/schopnosti/navigace a cíle 44px zůstávají. */
+@media (orientation: landscape) and (max-height: 460px) {
+  .game-shell nav button { min-height: 44px; padding-top: 0; padding-bottom: 0; }
+  .ability-btn { width: 48px !important; height: 48px !important; }
+  .resource-rail { padding-bottom: 0; }
+  .zone-strip { padding-bottom: 0; }
+}
+
+/* Portrait: rotate overlay „Otoč zařízení na šířku“ (kap. 4.1).
+   Aréna se nepřeskupuje do vertikálního dashboardu; hráč může
+   vědomě pokračovat na výšku tlačítkem v overlayi. */
+.rotate-overlay { display: none; }
+@media (orientation: portrait) {
+  .rotate-overlay {
+    display: flex; position: absolute; inset: 0; z-index: 90;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; padding: 24px; text-align: center;
+    background: radial-gradient(90% 60% at 50% 30%, rgba(67,220,194,0.10), transparent 60%), var(--overlay);
+    backdrop-filter: blur(3px);
+  }
+}
+@keyframes rotate-phone {
+  0%, 18% { transform: rotate(0deg); }
+  45%, 72% { transform: rotate(-90deg); }
+  95%, 100% { transform: rotate(0deg); }
+}
+.rotate-phone-icon { animation: rotate-phone 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .rotate-phone-icon { animation: none; transform: rotate(-90deg); }
+}
+.reduced-motion .rotate-phone-icon { animation: none; transform: rotate(-90deg); }
+
+/* ============================================================
+   2.2.0 „Krátce a jasně“ – pravidla textu a layoutu
+   (release/pravidla/PRAVIDLA-TEXTU-A-LAYOUTU.md)
+   Vzor: WoW/Diablo tooltip (label vlevo, hodnota vpravo),
+   Melvor/Idle Heroes dlaždice (ikona + úroveň + stav),
+   Hades/Genshin landscape HUD (minimum textu v boji).
+   ============================================================ */
+/* Tabulární čísla všude, kde se porovnávají hodnoty a ceny */
+.ui-btn, .action-btn, .action-tooltip, nav button {
+  font-variant-numeric: tabular-nums;
+}
+/* Tooltip nikdy není odstavec: krátká věta + čipy ceny */
+.action-tooltip { max-width: 280px; text-align: left; }
+/* Řádek statistiky: label vlevo, hodnota vpravo, bez lámání slov */
+.stat-row {
+  display: flex; align-items: center; gap: 8px;
+  word-break: normal; overflow-wrap: normal; hyphens: none;
+}
+.stat-row > .stat-label { flex: 1; min-width: 0; text-align: left; }
+.stat-row > .stat-value {
+  margin-left: auto; text-align: right; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editor mód (2.6.0): editovatelné prvky mají čárkovaný obrys,
+   najetí/fokus obrys zvýrazní. Kliknutí otevře nastavení prvku. */
+.editor-mode [data-editor] {
+  outline: 2px dashed rgba(242, 184, 75, 0.65);
+  outline-offset: 2px;
+  cursor: pointer;
+}
+.editor-mode [data-editor]:hover,
+.editor-mode [data-editor]:focus-visible {
+  outline: 2px solid #F2B84B;
+  outline-offset: 2px;
+}
+
+/* UI/HUD editor vrstva (2.9.0): editovatelné prvky mají tyrkysový
+   čárkovaný obrys, kliknutí prvek vybere, tažení ho přesune.
+   Uložené rozložení platí i mimo editor (transform v uiStyle). */
+.ui-edit-mode [data-ui-id] {
+  outline: 2px dashed rgba(67, 220, 194, 0.55);
+  outline-offset: 2px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ui-edit-mode [data-ui-id]:hover,
+.ui-edit-mode [data-ui-id]:focus-visible {
+  outline: 2px dashed #43DCC2;
+  outline-offset: 2px;
+}
+.ui-edit-mode [data-ui-id]:active { cursor: grabbing; }

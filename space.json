@@ -1,0 +1,8 @@
+{
+  "description": "Sekundární verze idle RPG hry Ozvěny pixelového království s novým grafickým designem Nocturne Relics podle designového dokumentu.",
+  "entry": "client/dist/index.html",
+  "name": "Ozvěny – Nocturne Relics",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "ozveny-nocturne-relics"
+}

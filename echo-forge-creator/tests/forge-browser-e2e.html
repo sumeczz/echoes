@@ -1,0 +1,42 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ECHO FORGE Browser E2E</title><link rel="stylesheet" href="../styles.css"></head><body><aside><h2>ECHO FORGE</h2><nav><button data-view="assets">Asset Integrity</button></nav></aside><main><header><span id="crumb"></span><div class="head-actions"><span id="dirtyCount"></span><button id="undo"></button><button id="redo"></button><button id="export"></button></div></header><section id="content"></section></main><input id="file" type="file" hidden><script src="../source-catalog-2.9.0.js"></script><script src="../app.js"></script><script src="../runtime-manifest-2.9.0.js"></script><script src="../runtime-usage-2.9.0.js"></script><script src="../forge-engine.js"></script><script src="../asset-integrity.js"></script><script src="../editor-studio.js"></script><script>
+try {
+ if(Object.keys(working.catalogs).length!==58) throw new Error("Editor catalog coverage is not 58 categories");
+ if(!window.ECHO_FORGE_RUNTIME_USAGE || window.ECHO_FORGE_RUNTIME_USAGE.filesScanned<1) throw new Error("Runtime usage manifest missing");
+ view="editor";categoryId=null;selectedId=null;render();
+ if(document.querySelectorAll("[data-editcat]").length!==58) throw new Error("Editor home does not expose all 58 categories");
+ view="editor";categoryId="web";selectedId="web-hero";render();
+ const webItem=working.catalogs.web.find(x=>x.id==="web-hero");const webOriginal=webItem.nameCs;
+ const webField=document.querySelector('[data-field="nameCs"]');if(!webField) throw new Error("Data/support category inspector missing");
+ webField.value=webOriginal+" E2E";document.querySelector("#editorSave").click();
+ if(working.catalogs.web.find(x=>x.id==="web-hero").nameCs!==webOriginal+" E2E") throw new Error("Data/support category save failed");
+ document.querySelector("#undo").click();
+ if(working.catalogs.web.find(x=>x.id==="web-hero").nameCs!==webOriginal) throw new Error("Data/support category undo failed");
+ view="assets";render();
+ let txt=document.querySelector("#content").innerText;
+ if(!txt.includes("1422/1422") || !txt.includes("Asset Integrity")) throw new Error("Asset Integrity screen did not render expected coverage");
+ view="editor";categoryId="enemies";selectedId="z1-e4";render();
+ let golem=document.querySelector("#content");
+ if(!golem.innerText.includes("Mapa vazeb") || !golem.querySelector('[data-rel-id="asset-enemy-golem"]')) throw new Error("Golem inspector missing asset-rule dependency");
+ if(!golem.innerText.includes("RUNTIME SOURCE REFERENCES")) throw new Error("Runtime Usage Inspector panel not rendered");
+ const spawnLinks=golem.querySelectorAll('[data-rel-cat="spawnRules"]');
+ if(spawnLinks.length!==12) throw new Error("Expected 12 spawn-rule dependencies, got "+spawnLinks.length);
+ spawnLinks[0].click();
+ if(categoryId!=="spawnRules" || !selectedId) throw new Error("Relation navigation to spawn rule failed");
+ view="editor";categoryId="enemies";selectedId="z1-e4";render();
+ const original=working.catalogs.enemies.find(x=>x.id==="z1-e4").nameCs;
+ const field=document.querySelector('[data-field="nameCs"]');field.value=original+" E2E";
+ document.querySelector("#editorSave").click();
+ if(working.catalogs.enemies.find(x=>x.id==="z1-e4").nameCs!==original+" E2E") throw new Error("Inspector save failed");
+ document.querySelector("#undo").click();
+ if(working.catalogs.enemies.find(x=>x.id==="z1-e4").nameCs!==original) throw new Error("Undo failed");
+ document.querySelector("#redo").click();
+ if(working.catalogs.enemies.find(x=>x.id==="z1-e4").nameCs!==original+" E2E") throw new Error("Redo failed");
+ view="validation";render();
+ txt=document.querySelector("#content").innerText;
+ if(!txt.includes("Validation Center") || !txt.includes("1422/1422")) throw new Error("Validation Center did not render expected asset coverage");
+ view="data";render();
+ txt=document.querySelector("#content").innerText;
+ if(!txt.includes("Runtime Adapter") || !document.querySelector("#copyForgeCheck") || !document.querySelector("#copyForgeApply")) throw new Error("Runtime Adapter workflow missing from Data & Transfer");
+ document.body.setAttribute("data-e2e","PASS");
+} catch(e) { document.body.setAttribute("data-e2e","FAIL");document.body.setAttribute("data-e2e-error",String(e)); }
+</script></body></html>
